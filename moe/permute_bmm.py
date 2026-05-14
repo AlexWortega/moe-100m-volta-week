@@ -79,13 +79,24 @@ def _dispatch_bmm(x: torch.Tensor,
     offsets = torch.cumsum(counts, dim=0)
 
     out = torch.zeros_like(x)
-    # walk experts; each expert call is a (count_e, d) → (count_e, d) FFN
-    # Move offsets/counts to CPU once; .item() inside the loop forces a sync but
-    # n_experts is tiny (8) so the overhead is fine.
     counts_cpu = counts.cpu().tolist()
     offsets_cpu = offsets.cpu().tolist()
     start = 0
+    # UNCONDITIONAL dust pass: run a 1-token forward through every expert.
+    # The dust output is multiplied by 0 before scatter, so it contributes
+    # nothing numerically. Two purposes:
+    #   1. Static_graph DDP compatibility: every expert receives gradient
+    #      every iteration, regardless of cnt (some experts will have
+    #      cnt==0 on real Ultra-FineWeb data as the bias-update steers
+    #      routing).
+    #   2. The control flow doesn't branch — recompute under reentrant
+    #      ckpt sees exactly the same saved-tensor count.
+    # Cost: 1 extra (1, d_ff) matmul per expert per layer = ~8 × 12 small
+    # GEMMs per step = sub-ms on V100. Within bench noise.
+    x_dust = x[:1]
     for e in range(n_experts):
+        y_dust = experts[e](x_dust)                  # (1, d) — graph edge live
+        out.index_add_(0, flat_token[:1], (y_dust * 0.0).to(out.dtype))
         end = offsets_cpu[e]
         cnt = counts_cpu[e]
         if cnt == 0:

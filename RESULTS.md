@@ -1,8 +1,22 @@
 # RESULTS — 100M-active MoE pretrain plan validation on 4× V100
 
-Trained autonomously by `ml-intern` on `eva01` (4× Tesla V100-SXM2 32 GB).
+Trained autonomously by `ml-intern` on `kanbaru` (4× Tesla V100-SXM2 32 GB).
+**Round 2 update**: see [RESULTS_R2.md](RESULTS_R2.md) for the round-2
+optimization push on real Ultra-FineWeb data (final ceiling **97.7 K
+tok/s @ 24.4 % MFU**, +21 % over R1).
 
-## Headline
+## Round 2 Headline (May 14 2026)
+
+**Plan target 35 % MFU / ≥ 400 K tok/s. R1 closed at 20.0 % / 80.8 K
+(synthetic). R2 closes at 24.4 % MFU / 97.7 K tok/s (real Ultra-FineWeb
+tokens, bs=20 under `torch.compile`). Aggregate tok/s went +19.9 % vs
+R1; peak per-rank memory dropped 27.5 GB → 22.9 GB at bs=16 under
+compile.** The plan's 400 K-tok/s headline remains physically
+unreachable on 4× V100 SXM2 32 GB at this architecture / scale (FLOPs
+math caps 100 %-MFU at ~400 K, 35 %-MFU at ~140 K; we ship 69 % of the
+plan's 35 %-MFU figure).
+
+## Round 1 Headline (preserved)
 
 **The plan said 250–400 K tok/s aggregate. We measured 80.8 K tok/s
 aggregate at the plan-spec config (bs=16 / device × 4 GPUs × seq 2048,

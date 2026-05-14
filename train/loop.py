@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from model import MoEModel, small_config
 from optim import Muon, make_param_groups, WSDSchedule, EMA
 from train.data import SyntheticTokens
+from train.ufweb import make_loader as make_ufweb_loader, LoaderToGPU
 
 
 def init_dist():
@@ -59,12 +60,11 @@ def maybe_selective_ckpt(model: MoEModel):
             def wrapped(x):
                 def _fn(x):
                     return orig(x)
-                # use_reentrant=True is required here: torch 2.3's non-reentrant
-                # checkpoint fails on the MoE's `index_add_` inplace op (the
-                # pack_hook hits `target_frame.early_stop` AssertionError on
-                # recompute). Reentrant mode works because it saves the full
-                # forward state explicitly. Cost: slightly more autograd
-                # bookkeeping per ckpt-block — measurable but acceptable.
+                # use_reentrant=True is required: torch 2.3's non-reentrant
+                # ckpt asserts in pack_hook on the recompute of any forward
+                # whose number-of-saved-tensors depends on control flow
+                # (our `if cnt == 0` branches do exactly that). Reentrant
+                # re-runs the whole inner forward without pack/unpack.
                 return ckpt.checkpoint(_fn, x, use_reentrant=True)
             return wrapped
 
@@ -88,7 +88,13 @@ def run(steps: int, batch_size: int, seq_len: int,
         warmup: int = 20,
         lr: float = 3e-4,
         out_jsonl: Optional[str] = None,
-        seed: int = 0):
+        seed: int = 0,
+        data_kind: str = "synthetic",
+        num_workers: int = 4,
+        bucket_cap_mb: int = 25,
+        foreach_opt: bool = False,
+        grouped_ns: bool = False,
+        compile_model: bool = False):
     rank, world, local = init_dist()
     device = "cuda"
     if rank == 0:
@@ -113,11 +119,12 @@ def run(steps: int, batch_size: int, seq_len: int,
     # checks x.dtype == fp16 and routes correctly.
     if world > 1:
         model = DDP(model, device_ids=[local], find_unused_parameters=True,
-                    gradient_as_bucket_view=True)
+                    gradient_as_bucket_view=True,
+                    bucket_cap_mb=bucket_cap_mb)
         if selective_ckpt:
-            # Required when use_reentrant=True checkpoint + DDP — every step
-            # uses the same param-touch graph (MoE doesn't change which
-            # experts exist between steps, only which see tokens).
+            # use_reentrant=True ckpt + DDP needs static_graph. The dust pass
+            # in moe/permute_bmm.py runs unconditionally for every expert so
+            # the param-touch pattern is identical each iter.
             model._set_static_graph()
 
     matrix_params, non_matrix_params = make_param_groups(
@@ -125,7 +132,8 @@ def run(steps: int, batch_size: int, seq_len: int,
     )
     opt = Muon(matrix_params=matrix_params,
                non_matrix_params=non_matrix_params,
-               lr=lr, ns_mode=ns_mode)
+               lr=lr, ns_mode=ns_mode, foreach=foreach_opt,
+               grouped_ns=grouped_ns)
     sched = WSDSchedule(peak_lr=lr, warmup_steps=warmup, total_steps=steps)
     # Manual loss-scale (Muon isn't a torch.optim.Optimizer, so GradScaler
     # can't hook it cleanly — we do the unscale + skip logic by hand).
@@ -135,16 +143,38 @@ def run(steps: int, batch_size: int, seq_len: int,
     n_good = 0
     grow_every = 200
 
-    data = SyntheticTokens(cfg.vocab_size, batch_size, seq_len, device=device, seed=seed + rank)
+    if data_kind == "ufweb":
+        loader = make_ufweb_loader(
+            seq_len=seq_len, batch_size=batch_size,
+            num_workers=num_workers, prefetch_factor=2,
+            rank=rank, world_size=world, seed=seed,
+            vocab_cap=cfg.vocab_size,
+        )
+        data = LoaderToGPU(loader, device=device)
+        def _next():
+            ids, lbl, _ = data.next_batch()
+            return ids, lbl
+    else:
+        data = SyntheticTokens(cfg.vocab_size, batch_size, seq_len, device=device, seed=seed + rank)
+        def _next():
+            return data.next_batch()
 
     def _forward(ids, labels):
         with torch.cuda.amp.autocast(dtype=torch.float16):
             out = model(ids, labels=labels)
         return out
 
+    if compile_model:
+        if rank == 0:
+            print("[init] torch.compile(model, mode='default', dynamic=False)")
+        if world > 1:
+            model.module = torch.compile(model.module, mode="default", dynamic=False)
+        else:
+            model = torch.compile(model, mode="default", dynamic=False)
+
     # bench warmup (3 iters)
     for _ in range(3):
-        ids, labels = data.next_batch()
+        ids, labels = _next()
         out = _forward(ids, labels)
         _, loss, _ = out
         (loss * loss_scale).backward()
@@ -161,7 +191,7 @@ def run(steps: int, batch_size: int, seq_len: int,
     for step in range(steps):
         opt.set_lr(sched.lr_at(step))
 
-        ids, labels = data.next_batch()
+        ids, labels = _next()
         t0 = time.perf_counter()
         out = _forward(ids, labels)
         if isinstance(out, tuple) and len(out) == 3:
@@ -264,6 +294,12 @@ def main():
     p.add_argument("--lr", type=float, default=3e-4)
     p.add_argument("--out_jsonl", default=None)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--data_kind", default="synthetic", choices=["synthetic", "ufweb"])
+    p.add_argument("--num_workers", type=int, default=4)
+    p.add_argument("--bucket_cap_mb", type=int, default=25)
+    p.add_argument("--foreach_opt", action="store_true")
+    p.add_argument("--grouped_ns", action="store_true")
+    p.add_argument("--compile_model", action="store_true")
     args = p.parse_args()
     run(**vars(args))
 

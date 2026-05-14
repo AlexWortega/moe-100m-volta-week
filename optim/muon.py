@@ -82,6 +82,77 @@ def _orthogonalize(grad: torch.Tensor, mode: str = "fp32") -> torch.Tensor:
     return _ns_fp32(grad)
 
 
+# ---------- Grouped NS over a batch of same-shape matrices ----------
+#
+# When many parameters share a shape (e.g. all 200 (1280, 512) MoE expert
+# weights) we batch their NS into a single bmm path:
+#   - one tensor X of shape (B, m, n)
+#   - per-batch normalization
+#   - bmm(X, X.transpose) for A
+#   - bmm chains for the polynomial step
+# This replaces 200 × 15 = 3000 individual sgemm launches per param-group
+# per step with 15 bmm launches, each over (200, m, n). On V100 the bmm
+# kernels amortize launch latency across the batch and reach higher
+# achieved TFLOPS than the same-volume separate gemm sequence.
+
+def _ns_fp32_batched(grads: torch.Tensor, n_iters: int = 5) -> torch.Tensor:
+    """Batched NS-5 in fp32 over (B, m, n) where m <= n.
+
+    All matrices in the batch must share a shape and orientation (m <= n
+    already enforced by `_group_and_orient`).
+    """
+    X = grads.float()                                        # (B, m, n)
+    # per-matrix Frobenius norm; flatten last two dims for norm
+    norm = X.flatten(1).norm(dim=-1).view(-1, 1, 1) + 1e-7
+    X = X / norm
+    a, b, c = 3.4445, -4.7750, 2.0315
+    Xt = X.transpose(-1, -2)
+    for _ in range(n_iters):
+        A = torch.bmm(X, Xt)                                  # (B, m, m)
+        AA = torch.bmm(A, A)
+        B_tens = b * A + c * AA                               # (B, m, m)
+        X = a * X + torch.bmm(B_tens, X)                      # (B, m, n)
+        Xt = X.transpose(-1, -2)
+    return X
+
+
+def _ns_fp16_batched(grads: torch.Tensor, n_iters: int = 5,
+                     safety: float = 1.02) -> torch.Tensor:
+    X = grads.to(torch.float16)                                # (B, m, n)
+    norm32 = X.float().flatten(1).norm(dim=-1).view(-1, 1, 1) + 1e-7
+    X = (X.float() / norm32).to(torch.float16)
+    a = 3.4445 / safety
+    b = -4.7750 / safety
+    c = 2.0315 / safety
+    Xt = X.transpose(-1, -2)
+    for _ in range(n_iters):
+        A = torch.bmm(X, Xt)
+        AA = torch.bmm(A, A)
+        B_tens = b * A + c * AA
+        X = a * X + torch.bmm(B_tens, X)
+        Xt = X.transpose(-1, -2)
+    return X
+
+
+def _group_and_orient(params, grads):
+    """Group (param, grad) pairs by oriented shape (m, n) with m <= n.
+
+    Returns dict: oriented_shape -> list of (param, grad, transposed_flag).
+    `transposed_flag=True` means the grad was transposed to enforce m <= n
+    and the orthogonalized result must be transposed back before applying.
+    """
+    out = {}
+    for p, g in zip(params, grads):
+        transposed = g.size(-2) > g.size(-1)
+        if transposed:
+            g_o = g.transpose(-1, -2)
+        else:
+            g_o = g
+        shape = tuple(g_o.shape)
+        out.setdefault(shape, []).append((p, g_o, transposed, g))
+    return out
+
+
 # ---------------- Muon proper ----------------
 
 class Muon:
@@ -106,7 +177,9 @@ class Muon:
                  betas: Tuple[float, float] = (0.9, 0.95),
                  eps: float = 1e-8,
                  adam_lr_scale: float = 1.0,
-                 nesterov: bool = True):
+                 nesterov: bool = True,
+                 foreach: bool = False,
+                 grouped_ns: bool = False):
         self.matrix_params: List[torch.nn.Parameter] = [p for p in matrix_params if p.requires_grad]
         self.non_matrix_params: List[torch.nn.Parameter] = [p for p in non_matrix_params if p.requires_grad]
         self.lr = lr
@@ -115,14 +188,24 @@ class Muon:
         self.ns_iters = ns_iters
         self.weight_decay = weight_decay
         self.nesterov = nesterov
+        self.foreach = foreach
+        # grouped_ns implies foreach (it uses the foreach path for the
+        # outer momentum + decay book-keeping and just substitutes the per-
+        # param NS loop for the batched-per-shape loop).
+        self.grouped_ns = grouped_ns
+        if grouped_ns:
+            self.foreach = True
 
         self._mu_state = {id(p): {"buf": torch.zeros_like(p, memory_format=torch.preserve_format)}
                           for p in self.matrix_params}
+        self._mu_buf_list = [self._mu_state[id(p)]["buf"] for p in self.matrix_params]
 
-        # AdamW for the rest
+        # AdamW for the rest. `foreach=True` is the fast multi-tensor path on
+        # CUDA — collapses per-param python loops into one launch per op.
         self.adam_lr_scale = adam_lr_scale
         self._adam = torch.optim.AdamW(self.non_matrix_params, lr=lr * adam_lr_scale,
-                                       betas=betas, eps=eps, weight_decay=weight_decay)
+                                       betas=betas, eps=eps, weight_decay=weight_decay,
+                                       foreach=foreach if foreach else None)
 
     def zero_grad(self, set_to_none: bool = True):
         for p in self.matrix_params:
@@ -140,7 +223,14 @@ class Muon:
 
     @torch.no_grad()
     def step(self):
-        # Muon over matrices
+        if self.foreach:
+            self._step_foreach()
+        else:
+            self._step_eager()
+        self._adam.step()
+
+    @torch.no_grad()
+    def _step_eager(self):
         for p in self.matrix_params:
             if p.grad is None:
                 continue
@@ -152,18 +242,61 @@ class Muon:
                 d = g.add(buf, alpha=self.momentum)
             else:
                 d = buf
-            # Orthogonalize the direction
             d2 = _orthogonalize(d, mode=self.ns_mode)
-            # Weight decay
             if self.weight_decay != 0:
                 p.mul_(1.0 - self.lr * self.weight_decay)
-            # Scale to match the spectral norm of an Adam-like update.
-            # Moonlight/Dao-Lab recipe: scale = 0.2 * sqrt(max(rows, cols))
             rows, cols = d2.shape
             scale = 0.2 * math.sqrt(max(rows, cols))
             p.add_(d2, alpha=-self.lr * scale)
-        # AdamW over the rest
-        self._adam.step()
+
+    @torch.no_grad()
+    def _step_foreach(self):
+        params, grads, bufs = [], [], []
+        for p, buf in zip(self.matrix_params, self._mu_buf_list):
+            if p.grad is None:
+                continue
+            params.append(p); grads.append(p.grad); bufs.append(buf)
+        if not params:
+            return
+        # Momentum buffer update across all matrix params (foreach).
+        torch._foreach_mul_(bufs, self.momentum)
+        torch._foreach_add_(bufs, grads)
+        if self.nesterov:
+            ds = torch._foreach_add(grads, bufs, alpha=self.momentum)
+        else:
+            ds = list(bufs)
+        # Weight decay across all params (foreach).
+        if self.weight_decay != 0:
+            torch._foreach_mul_(params, 1.0 - self.lr * self.weight_decay)
+
+        if self.grouped_ns:
+            # Grouped Newton-Schulz: bucket directions by oriented shape,
+            # run a single batched NS per shape via torch.bmm, then unstack
+            # + apply. Replaces ~3000 per-param sgemm launches per step
+            # (200 (1280,512) + 100 (512,1280) + 24 (512,512) + 24 (128,512)
+            # matrices × 5 NS iters × 3 matmuls) with ~15 bmm launches,
+            # each over the whole shape-batch.
+            groups = _group_and_orient(params, ds)
+            ns_fn = _ns_fp16_batched if self.ns_mode == "fp16" else _ns_fp32_batched
+            for oriented_shape, items in groups.items():
+                stacked = torch.stack([g for _, g, _, _ in items], dim=0)
+                stacked_dtype = items[0][3].dtype
+                X = ns_fn(stacked, self.ns_iters)                          # (B, m, n)
+                X = X.to(stacked_dtype)
+                m_, n_ = oriented_shape
+                scale = 0.2 * math.sqrt(max(m_, n_))
+                for (p, _, transposed, _), x_b in zip(items, X.unbind(0)):
+                    d2 = x_b.transpose(-1, -2) if transposed else x_b
+                    p.add_(d2, alpha=-self.lr * scale)
+        else:
+            # Foreach-only path: per-param NS, but momentum + decay are
+            # batched. The python-overhead win is ~5-10× on the bookkeeping
+            # ops, but the dominant per-param NS launches are unchanged.
+            for p, d in zip(params, ds):
+                d2 = _orthogonalize(d, mode=self.ns_mode)
+                rows, cols = d2.shape
+                scale = 0.2 * math.sqrt(max(rows, cols))
+                p.add_(d2, alpha=-self.lr * scale)
 
     def state_dict(self):
         return {"mu_state": {k: v["buf"].clone() for k, v in self._mu_state.items()},
