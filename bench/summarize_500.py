@@ -27,10 +27,12 @@ def main():
     print(f"# Peak memory (MB): max {max(mem):.0f}")
     print(f"# Loss")
     print(f"  step 0   loss = {rows[0]['loss']:.4f}")
-    print(f"  step 50  loss = {rows[49]['loss']:.4f}")
-    print(f"  step 100 loss = {rows[99]['loss']:.4f}")
-    print(f"  step 250 loss = {rows[249]['loss']:.4f}")
-    print(f"  step 499 loss = {rows[-1]['loss']:.4f}")
+    for s in (50, 100, 250, 499):
+        if s < len(rows):
+            print(f"  step {s} loss = {rows[s]['loss']:.4f}")
+        else:
+            print(f"  step {s} loss = (not reached; only {len(rows)} steps)")
+    print(f"  step {len(rows)-1} (final) loss = {rows[-1]['loss']:.4f}")
     print(f"  first-10 mean = {stats.mean([r['loss'] for r in rows[:10]]):.4f}")
     print(f"  last-10  mean = {stats.mean([r['loss'] for r in rows[-10:]]):.4f}")
     print(f"# Router CV")

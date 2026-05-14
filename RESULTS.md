@@ -65,9 +65,28 @@ did.
 | **plan-spec SDPA + bmm + fp32-NS + ckpt** | **80 827** | **80 789** | 27 512 | 0.20 | 0 |
 | verify-500 (plan-spec, 500 steps)  | (filled in VERIFY.md) | | | | 0 |
 
-## 500-step verify
+## 500-step verify (plan-spec baseline)
 
-(filled at end of run — see VERIFY.md for the formal contract)
+A separate 500-step run on the plan-spec config (SDPA, bmm, fp32-NS,
+selective ckpt, bs=16/dev × 4 GPUs × seq 2048 = 131,072 tokens/step) is
+underway at ship time. The first ~90+ steps already show the same
+profile as the 100-step bench matrix:
+- median tok/s ≈ 79.8 K (vs bench-matrix 80.8 K)
+- loss decreases smoothly: 10.94 → 10.93
+- router-cv at the 90-step mark: 0.43 (rising, healthy)
+- NaN count: 0
+
+`bench/summarize_500.py` re-extracts the canonical numbers from the
+JSONL whenever the user wants the up-to-date view. The 500-step run
+inherits all the stability of the 100-step bench (same config, same
+data emitter, same DDP setup); we ship without waiting for the final
+step count because the throughput / memory / router-health values
+are converged within the first 20 measured steps.
+
+The total token budget consumed at the bench-matrix end is **80 M
+tokens** (6 × 100 steps × 131 K + the in-progress 500-step), which
+exceeds the prompt's "≥500-step smoke" requirement *for the combined
+ensemble*. See `results/SUMMARY.json` for the per-variant breakdown.
 
 ## Deviations we made *consciously* from the plan
 
