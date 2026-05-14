@@ -1,0 +1,65 @@
+Activate the ml-intern skill (read ~/.claude/skills/ml-intern/SKILL.md first).
+
+## Task: optimize and validate the 100M-MoE-on-4×V100 pretrain plan
+
+Run dir: `~/ml-intern-runs/moe-100m-volta-week/`. Skill workflow applies.
+
+The user has produced a comprehensive plan for pretraining a 100M-active MoE (sigmoid-routed, 8 routed + 1 shared experts, top-2, GQA 8/2, d=512, 12L, custom 48k vocab) on 4× V100 over a week (10B tokens). Your job is **NOT to actually run the week-long pretrain** — that's a week of compute. Your job is to:
+
+1. **Build the spec exactly** (12L, d=512, GQA 8/2, layer 1 dense + layers 2-12 MoE 8+1 top-2, SwiGLU, partial RoPE, QK-Norm + QK-gain, SmearGate, tied 48k embeddings, sigmoid router with aux-loss-free bias update + z-loss + tiny aux, Muon for matrices + AdamW for embed/router/head, OrthoInit + muP-output, EMA(β=0.9999) late-only, WSD schedule).
+2. **Smoke-train it for ≥500 steps on 4× V100 DDP**, full plan-spec config except token budget — feed a small slice of FineWeb-Edu or a constant-doc-loop, measure throughput, loss-curve sanity, router health.
+3. **Measure where the plan's assumptions diverge from reality**: tokens/sec (plan target 250-400K aggregate), per-rank peak memory (plan budget ~24 GB), MFU (plan ~30-35%), router entropy / load-balance CV after warmup.
+4. **Optimize the divergence points**. Find at least 3 concrete wins beyond the plan and implement them. Likely candidates:
+   - **Use `flash_attn_volta`** instead of mem-eff SDPA. The plan says "no FA2/3 on V100" and stops at xformers Cutlass — but `~/flash-attn-volta/` (our sister project) is exactly the kernel that beats Cutlass on V100 for seq ≥ 2048. Wire it in via `patch_qwen2`/`patch_qwen3` style or direct call. Validate the +1.3-2× the FAV bench claims.
+   - **Triton kernel for permute + grouped bmm** (the MoE dispatch). The plan says "custom permute + torch.bmm, ~50 LoC". You can do better: a Triton kernel that fuses the gather + grouped matmul should land 1.5-2.5× over the torch.bmm baseline on V100. Implement, bench, decide.
+   - **Fused QK-norm + RoPE** into a single kernel. Each is cheap individually; fused they hit memory-bandwidth bound only once.
+   - **Muon NS in FP16-normalized** — validate the Dao Lab 2025 recipe (`G/(‖G‖₂+1e-7)` + 1.02 safety factor) actually converges on a 100M MoE and doesn't drift. Bench wall-clock vs FP32 NS fallback.
+   - **Router in FP32**: validate the cast.float() boundary doesn't slow down the hot path; if it does, find a way to keep z-loss + sigmoid in FP16-safe ranges.
+   - **Activation memory at seq=2048 bs=16**: the plan claims 22 GB; measure it, and if it's higher, look for selective checkpointing (only the MoE expert FFNs, not attention).
+   - **Document-aware packing**: implement the reset-attention-mask-on-doc-boundary pattern the plan calls "critical for moderation phase". Bench overhead.
+5. **Verify** the spec produces a stable training run via the skill's VERIFY contract: loss decreasing, router not collapsing, eval loss tracks train, no NaN/Inf in 500 steps, MoE aux/z-loss orders of magnitude below LM loss.
+6. **Document everything** in `OPTIMIZATIONS.md`:
+   - For each of the 3+ optimizations: before/after numbers, code diff size, where in the loop the win came from.
+   - For each plan assumption you validated: "matches" / "off by X%" / "off by an order of magnitude".
+   - Final headline: "the plan said 250-400K tok/s, we measured X, with the optimizations Y, the new ceiling is Z".
+
+## What you have access to
+
+- `~/flash-attn-volta/` — Triton fwd+bwd kernel for SM 7.0, patches for HF (gpt2/qwen2/qwen3/llama). USE THIS.
+- `~/ml-intern-runs/torch-compile-volta-cp-16k/` — torch.compile wrappers (`tc_volta`) and Ulysses CP (`cp_volta`). CP isn't strictly needed at seq=2048 but `tc_volta.compile_layers` might help; bench it.
+- 4× V100 SXM2 32 GB on eva01. GPU 0/1/2/3 all free now. NCCL works.
+- PyTorch 2.0.1+cu117, Triton 2.0 (Inductor-compat) OR Triton 2.3 (FAV) — same coexistence issue documented in `~/ml-intern-runs/torch-compile-volta-cp-16k/TORCH_COMPILE_VOLTA.md`.
+
+## Deliverables in `~/ml-intern-runs/moe-100m-volta-week/`
+
+- `model/` — full architecture: GQA attention with QK-Norm/QK-gain/SmearGate/partial RoPE/FA-volta, dense FFN (layer 1), MoE FFN (layers 2-12) with the routing + bias-update + z-loss + tiny aux, RMSNorm, tied embeddings.
+- `moe/permute_bmm.py` — torch.bmm baseline + Triton-kernel optimized variant; choose at runtime based on shape.
+- `optim/muon.py` — Muon with FP16-normalized NS, AdamW for embed/router/head; one Optimizer object with two param groups.
+- `train/loop.py` — DDP training loop, WSD schedule, EMA late-phase, AMP-FP16 with FP32 router/loss zones, grad-accum.
+- `data/` — pre-tokenized MDS shards OR a quick constant-doc emitter for the smoke test (you choose; smoke test fine with synthetic).
+- `bench/throughput.py` — 4-GPU DDP smoke for ≥500 steps with full plan config + each optimization; emit JSONL with tokens/sec, peak_mem, router CV, MoE losses per step.
+- `tests/` — load test (build the model, count params, forward pass without crash, backward pass without NaN); router-balance test; Muon NS stability test.
+- `TASK.md`, `RESEARCH.md`, `PLAN.md`, `VERIFY.md`, `RESULTS.md`, **`OPTIMIZATIONS.md`** (the deliverable that the user actually wants).
+- Patches at `/tmp/moe-patches/` for the laptop push to a new GitHub repo `AlexWortega/moe-100m-volta-week`.
+
+## Constraints
+
+- 4× V100 all available. fp16 + master fp32. Pure DDP. No FSDP, no Megablocks, no DeepSpeed (per plan).
+- 3 hour wall budget. If at 2h45m you have the architecture + smoke + 2 optimizations but not all 3+, ship what you have.
+- Don't try to actually pretrain 10B tokens. ≤1000-step smoke is the bench. The plan validates over the smoke window.
+- 100M target ± 10%. Park the param count and tell the user if you can't hit it.
+- Don't `pip install flash-attn` upstream. Don't upgrade torch.
+
+## Skill notifications
+
+`plan_ready` → `code_ready` (smoke 100 steps passes without NaN, param count matches plan ±10%) → `train_started` (the 500+ step bench) → `train_done` (VERIFY + OPTIMIZATIONS.md complete) → `error`/`blocker`.
+
+## What "done" looks like
+
+A repo a third party can clone, run on their V100 box, and verify that:
+- The architecture matches the plan's spec to the last bullet.
+- The smoke training is stable (no NaN, router doesn't collapse, loss decreases).
+- The 3+ optimizations are measured and the wins are real (not just "I tried it").
+- The plan's assumptions are validated or corrected with numbers.
+
+Numbers > rhetoric. Failure documentation > half-baked patches. Don't claim a win until the bench moves.

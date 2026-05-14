@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+results/*.jsonl
+results/SUMMARY.json
+session.jsonl
+session.err
+notes/
+.git/
