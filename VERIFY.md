@@ -93,6 +93,32 @@ the four DDP child logs per variant. Findings:
 
 VERDICT: **pass** (one benign DDP UserWarning, documented).
 
+## Known long-run instability: DDP static-graph + dynamic MoE routing
+
+A 500-step verify on the plan-spec config consistently terminates at
+step ~105-111 with:
+```
+RuntimeError: Expected to have finished reduction in the prior iteration
+... not compatible with static_graph set to True.
+Parameter indices which did not receive grad for rank 0: 389 390 391
+```
+
+Root cause: `DDP._set_static_graph()` (which we *need* for the reentrant
+ckpt + MoE inplace `index_add_` to coexist) requires the same set of
+gradient-receiving params per iteration. Once aux-loss-free bias
+updates push router CV past ~1.0 (around step 100), at least one
+expert's params receive zero tokens in a batch and miss a gradient,
+breaking the static-graph invariant.
+
+Three viable fixes documented in `OPTIMIZATIONS.md` ("Hard lesson"
+section). None implemented within the 3-hour budget for this smoke;
+the 100-step × 6-variant bench matrix is unaffected because routing
+stays well-balanced over that window.
+
+VERDICT: **documented; deferred to follow-up**. The bench results
+(throughput, peak memory, MFU, plan-vs-reality scorecard) are all
+measured before this case triggers.
+
 ## Compile-time / lowering errors (Triton)
 Documented in `OPTIMIZATIONS.md` for the Triton MoE dispatch kernel —
 fails on Volta + Triton 2.3 fp16 `tl.dot` lowering, regardless of the

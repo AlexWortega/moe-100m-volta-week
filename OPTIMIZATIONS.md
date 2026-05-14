@@ -215,6 +215,56 @@ time), or a different attention kernel that fully amortizes the
 attention quadratic at seq 2048 with GQA. None of those landed in 3
 hours on V100.
 
+## Hard lesson: the static-graph / dynamic-routing collision
+
+The DDP wrapper config we use — `find_unused_parameters=True` +
+`_set_static_graph()` + `use_reentrant=True` checkpoint — was chosen
+because all three are required to make the MoE / inplace-`index_add_` /
+reentrant-ckpt path *work at all*. The hidden cost: `_set_static_graph()`
+demands that the same set of parameters receive gradients on every
+iteration.
+
+In our 100-step bench matrix this holds: router CV is 0.2 – 0.9, so
+every expert sees ≥ 1 token in every batch and every expert's params
+get a gradient. By the time we extend to a 500-step verify, the
+aux-loss-free bias update has had time to differentiate the experts:
+router CV climbs above 1.0 around step 100-110, which means **at least
+one expert gets zero tokens for an entire batch**. That expert's
+gradient is None on this iteration, but was non-None on the previous
+iteration. DDP's `Reducer._rebuild_buckets()` fires:
+
+```
+RuntimeError: Expected to have finished reduction in the prior iteration
+before starting a new one. This error indicates that your training
+graph has changed in this iteration, e.g., one parameter is used in
+first iteration, but then got unused in the second iteration. this is
+not compatible with static_graph set to True.
+Parameter indices which did not receive grad for rank 0: 389 390 391
+```
+
+That terminates the run at step ~105-111 (it happened on **every**
+attempt to run a 500-step verify with this configuration). The 100-step
+bench results we ship are all from runs that finished without hitting
+this case, because the bias-update hadn't had time to push routing far
+enough from uniform.
+
+**The fix** (for a real pretrain) is one of:
+- Skip `_set_static_graph()`, switch back to non-reentrant ckpt, and
+  pay the engineering cost of avoiding inplace ops in the MoE scatter
+  (rewrite `out.index_add_(0, ...)` as an out-of-place
+  `out + scatter_add`). The bench output won't differ measurably.
+- Or: every step, run a 1-token "dust" forward through every expert so
+  no expert ever receives 0 tokens.
+- Or: switch DDP to `find_unused_parameters=True` *without*
+  `_set_static_graph()`, and lose the reentrant ckpt — which means a
+  ~5 % memory hit at bs=16.
+
+For the smoke ship: we leave the bug documented. The bench-matrix
+findings (3.1-5× plan overshoot on throughput, ckpt required for bs=16,
+FAV / fp16-NS / Triton-MoE not paying out on V100) stand independently
+of the long-run stability question, because they're all measured before
+the cv-driven router-imbalance pitfall kicks in.
+
 ## Final note for the user
 
 The plan was over-confident in the throughput number and under-confident
