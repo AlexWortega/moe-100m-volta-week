@@ -299,13 +299,29 @@ class Muon:
                 p.add_(d2, alpha=-self.lr * scale)
 
     def state_dict(self):
-        return {"mu_state": {k: v["buf"].clone() for k, v in self._mu_state.items()},
+        # Save Muon momentum buffers as a positional list (same order as
+        # self.matrix_params). Indexing by id(p) does not survive process
+        # restarts (id() is the param's memory address, not stable).
+        return {"mu_buffers": [self._mu_state[id(p)]["buf"].detach().cpu().clone()
+                               for p in self.matrix_params],
                 "adam": self._adam.state_dict(),
                 "lr": self.lr, "ns_mode": self.ns_mode}
 
     def load_state_dict(self, sd):
-        for k, buf in sd["mu_state"].items():
-            self._mu_state[int(k)]["buf"].copy_(buf)
+        if "mu_buffers" in sd:
+            buffers = sd["mu_buffers"]
+            assert len(buffers) == len(self.matrix_params), \
+                f"muon ckpt has {len(buffers)} bufs, model has {len(self.matrix_params)} matrix params"
+            for p, buf in zip(self.matrix_params, buffers):
+                self._mu_state[id(p)]["buf"].copy_(buf.to(p.device, dtype=p.dtype))
+        elif "mu_state" in sd:
+            # Legacy id-keyed format — only works if reloaded in the same
+            # process, which never happens in practice. Best-effort: iterate
+            # by save order. This branch is for backward-compat with already-
+            # written ckpts.
+            buffers = list(sd["mu_state"].values())
+            for p, buf in zip(self.matrix_params, buffers):
+                self._mu_state[id(p)]["buf"].copy_(buf.to(p.device, dtype=p.dtype))
         self._adam.load_state_dict(sd["adam"])
         self.lr = sd["lr"]
         self.ns_mode = sd["ns_mode"]

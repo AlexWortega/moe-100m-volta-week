@@ -152,3 +152,15 @@ bench/              — throughput.py harness + aggregate.py
 tests/              — smoke, router, muon-NS, FAV, permute_bmm
 results/            — per-variant JSONLs + SUMMARY.json
 ```
+
+## Round 3 addendum (May 15 2026)
+
+A full 1 B-token WSD pretrain ran on the round-2 winning config. See
+`RESULTS_1B.md` for the full report, `VERIFY_1B.md` for the
+self-verification, `RESUME_CHECK.md` for the SIGTERM-resume
+correctness check. The serving ckpt is the EMA shadow.
+
+| key | value |
+|---|---|
+| ckpt_best_path | ckpts/final_ema.pt |
+

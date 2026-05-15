@@ -1,0 +1,424 @@
+[init] params total 229.11 M  active 99.35 M
+/home/alexw/.local/lib/python3.10/site-packages/torch/nn/parallel/distributed.py:2308: UserWarning: You passed find_unused_parameters=true to DistributedDataParallel, `_set_static_graph` will detect unused parameters automatically, so you do not need to set find_unused_parameters=true, just be sure these unused parameters will not change during training loop while calling `_set_static_graph`.
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/nn/parallel/distributed.py:2308: UserWarning: You passed find_unused_parameters=true to DistributedDataParallel, `_set_static_graph` will detect unused parameters automatically, so you do not need to set find_unused_parameters=true, just be sure these unused parameters will not change during training loop while calling `_set_static_graph`.
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/nn/parallel/distributed.py:2308: UserWarning: You passed find_unused_parameters=true to DistributedDataParallel, `_set_static_graph` will detect unused parameters automatically, so you do not need to set find_unused_parameters=true, just be sure these unused parameters will not change during training loop while calling `_set_static_graph`.
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/nn/parallel/distributed.py:2308: UserWarning: You passed find_unused_parameters=true to DistributedDataParallel, `_set_static_graph` will detect unused parameters automatically, so you do not need to set find_unused_parameters=true, just be sure these unused parameters will not change during training loop while calling `_set_static_graph`.
+  warnings.warn(
+[init] torch.compile(model, mode='default', dynamic=False)
+[init] resuming from ckpts/step_1000.pt
+[init] resumed at step 1000
+[init] ff-ing train loader by 1000 batches...
+[init] ff 1/1000  (0.0s)
+[init] ff 201/1000  (9.3s)
+[init] ff 401/1000  (18.8s)
+[init] ff 601/1000  (28.2s)
+[init] ff 801/1000  (37.5s)
+[init] ff 1000/1000  (46.5s)
+[init] ff done in 46.5s
+[init] starting at step 1000, total=6100
+[ 1000] loss=4.246 lm=4.236 cv=0.472 lr=3.00e-04 tok/s=2.6K  wall=63590ms  ema=0
+[ 1020] loss=4.291 lm=4.281 cv=0.455 lr=3.00e-04 tok/s=98.4K  wall=1665ms  ema=0
+[ 1040] loss=4.081 lm=4.070 cv=0.449 lr=3.00e-04 tok/s=98.1K  wall=1670ms  ema=0
+[ 1060] loss=4.298 lm=4.287 cv=0.447 lr=3.00e-04 tok/s=98.0K  wall=1672ms  ema=0
+[ 1080] loss=4.366 lm=4.355 cv=0.461 lr=3.00e-04 tok/s=97.7K  wall=1677ms  ema=0
+[ 1100] loss=4.155 lm=4.144 cv=0.455 lr=3.00e-04 tok/s=97.0K  wall=1689ms  ema=0
+[ 1120] loss=4.279 lm=4.268 cv=0.467 lr=3.00e-04 tok/s=97.8K  wall=1675ms  ema=0
+[ 1140] loss=4.083 lm=4.072 cv=0.446 lr=3.00e-04 tok/s=97.0K  wall=1689ms  ema=0
+[ 1160] loss=3.972 lm=3.960 cv=0.504 lr=3.00e-04 tok/s=97.8K  wall=1676ms  ema=0
+[ 1180] loss=4.059 lm=4.046 cv=0.532 lr=3.00e-04 tok/s=97.5K  wall=1681ms  ema=0
+[ 1200] loss=4.122 lm=4.109 cv=0.466 lr=3.00e-04 tok/s=98.1K  wall=1670ms  ema=0
+[ 1220] loss=3.955 lm=3.941 cv=0.460 lr=3.00e-04 tok/s=97.7K  wall=1678ms  ema=0
+[ 1240] loss=4.051 lm=4.037 cv=0.453 lr=3.00e-04 tok/s=97.3K  wall=1684ms  ema=0
+[ 1260] loss=4.339 lm=4.324 cv=0.450 lr=3.00e-04 tok/s=97.7K  wall=1678ms  ema=0
+[ 1280] loss=4.070 lm=4.056 cv=0.461 lr=3.00e-04 tok/s=98.1K  wall=1670ms  ema=0
+[ 1300] loss=4.235 lm=4.220 cv=0.433 lr=3.00e-04 tok/s=97.2K  wall=1685ms  ema=0
+[ 1320] loss=4.119 lm=4.103 cv=0.445 lr=3.00e-04 tok/s=97.9K  wall=1673ms  ema=0
+[ 1340] loss=4.078 lm=4.062 cv=0.438 lr=3.00e-04 tok/s=97.1K  wall=1688ms  ema=0
+[ 1360] loss=3.968 lm=3.953 cv=0.590 lr=3.00e-04 tok/s=97.5K  wall=1681ms  ema=0
+[ 1380] loss=4.125 lm=4.109 cv=0.398 lr=3.00e-04 tok/s=97.7K  wall=1678ms  ema=0
+[ 1400] loss=4.002 lm=3.985 cv=0.425 lr=3.00e-04 tok/s=97.2K  wall=1686ms  ema=0
+[ 1420] loss=3.952 lm=3.935 cv=0.431 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[ 1440] loss=3.892 lm=3.874 cv=0.428 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[ 1460] loss=4.097 lm=4.079 cv=0.392 lr=3.00e-04 tok/s=97.3K  wall=1685ms  ema=0
+[ 1480] loss=4.008 lm=3.989 cv=0.412 lr=3.00e-04 tok/s=97.2K  wall=1685ms  ema=0
+[ 1500] loss=3.937 lm=3.919 cv=0.402 lr=3.00e-04 tok/s=97.6K  wall=1678ms  ema=0
+[ 1520] loss=4.136 lm=4.117 cv=0.394 lr=3.00e-04 tok/s=98.0K  wall=1672ms  ema=0
+[ 1540] loss=4.077 lm=4.057 cv=0.396 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 1560] loss=4.066 lm=4.047 cv=0.379 lr=3.00e-04 tok/s=97.7K  wall=1676ms  ema=0
+[ 1580] loss=3.852 lm=3.832 cv=0.416 lr=3.00e-04 tok/s=97.9K  wall=1674ms  ema=0
+[ 1600] loss=3.956 lm=3.936 cv=0.368 lr=3.00e-04 tok/s=96.8K  wall=1692ms  ema=0
+[ 1620] loss=4.068 lm=4.049 cv=0.440 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[ 1640] loss=4.000 lm=3.980 cv=0.373 lr=3.00e-04 tok/s=97.0K  wall=1689ms  ema=0
+[ 1660] loss=3.754 lm=3.734 cv=0.422 lr=3.00e-04 tok/s=97.0K  wall=1689ms  ema=0
+[ 1680] loss=3.927 lm=3.907 cv=0.388 lr=3.00e-04 tok/s=97.2K  wall=1685ms  ema=0
+[ 1700] loss=3.886 lm=3.866 cv=0.383 lr=3.00e-04 tok/s=96.9K  wall=1691ms  ema=0
+[ 1720] loss=3.896 lm=3.876 cv=0.345 lr=3.00e-04 tok/s=96.8K  wall=1693ms  ema=0
+[ 1740] loss=4.140 lm=4.119 cv=0.348 lr=3.00e-04 tok/s=97.6K  wall=1679ms  ema=0
+[ 1760] loss=4.142 lm=4.121 cv=0.362 lr=3.00e-04 tok/s=97.7K  wall=1677ms  ema=0
+[ 1780] loss=3.907 lm=3.886 cv=0.354 lr=3.00e-04 tok/s=96.7K  wall=1694ms  ema=0
+[ 1800] loss=3.699 lm=3.678 cv=0.336 lr=3.00e-04 tok/s=97.2K  wall=1686ms  ema=0
+[ 1820] loss=4.014 lm=3.991 cv=0.335 lr=3.00e-04 tok/s=97.3K  wall=1683ms  ema=0
+[ 1840] loss=3.911 lm=3.889 cv=0.315 lr=3.00e-04 tok/s=98.1K  wall=1670ms  ema=0
+[ 1860] loss=3.840 lm=3.818 cv=0.312 lr=3.00e-04 tok/s=96.9K  wall=1691ms  ema=0
+[ 1880] loss=3.773 lm=3.751 cv=0.332 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[ 1900] loss=3.765 lm=3.744 cv=0.371 lr=3.00e-04 tok/s=97.5K  wall=1680ms  ema=0
+[ 1920] loss=3.728 lm=3.706 cv=0.441 lr=3.00e-04 tok/s=97.6K  wall=1678ms  ema=0
+[ 1940] loss=3.865 lm=3.843 cv=0.269 lr=3.00e-04 tok/s=96.9K  wall=1691ms  ema=0
+[ 1960] loss=3.781 lm=3.759 cv=0.262 lr=3.00e-04 tok/s=97.0K  wall=1688ms  ema=0
+[ 1980] loss=3.791 lm=3.768 cv=0.259 lr=3.00e-04 tok/s=97.6K  wall=1679ms  ema=0
+[ckpt] wrote ckpts/step_2000.pt
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+[eval] step=1999 eval_loss=3.8066
+notify.sh: TG_BOT_TOKEN/TG_CHAT_ID unset — skipping telegram
+notify.sh: SLACK_BOT_TOKEN/SLACK_CHANNEL_ID and SLACK_WEBHOOK_URL unset — skipping slack
+[ 2000] loss=3.806 lm=3.784 cv=0.251 lr=3.00e-04 tok/s=98.8K  wall=1659ms  ema=0
+[ 2020] loss=3.811 lm=3.789 cv=0.251 lr=3.00e-04 tok/s=96.4K  wall=1700ms  ema=0
+[ 2040] loss=3.821 lm=3.797 cv=0.280 lr=3.00e-04 tok/s=97.9K  wall=1673ms  ema=0
+[ 2060] loss=3.897 lm=3.874 cv=0.278 lr=3.00e-04 tok/s=97.7K  wall=1677ms  ema=0
+[ 2080] loss=3.833 lm=3.809 cv=0.297 lr=3.00e-04 tok/s=97.2K  wall=1686ms  ema=0
+[ 2100] loss=3.701 lm=3.678 cv=0.305 lr=3.00e-04 tok/s=97.1K  wall=1688ms  ema=0
+[ 2120] loss=3.903 lm=3.879 cv=0.292 lr=3.00e-04 tok/s=96.7K  wall=1695ms  ema=0
+[ 2140] loss=3.736 lm=3.712 cv=0.382 lr=3.00e-04 tok/s=97.1K  wall=1686ms  ema=0
+[ 2160] loss=3.689 lm=3.666 cv=0.318 lr=3.00e-04 tok/s=96.8K  wall=1693ms  ema=0
+[ 2180] loss=3.765 lm=3.741 cv=0.301 lr=3.00e-04 tok/s=98.3K  wall=1666ms  ema=0
+[ 2200] loss=3.826 lm=3.802 cv=0.303 lr=3.00e-04 tok/s=97.3K  wall=1683ms  ema=0
+[ 2220] loss=3.932 lm=3.908 cv=0.283 lr=3.00e-04 tok/s=97.9K  wall=1674ms  ema=0
+[ 2240] loss=3.701 lm=3.677 cv=0.336 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 2260] loss=3.762 lm=3.737 cv=0.306 lr=3.00e-04 tok/s=97.4K  wall=1683ms  ema=0
+[ 2280] loss=3.786 lm=3.762 cv=0.294 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 2300] loss=3.509 lm=3.484 cv=0.362 lr=3.00e-04 tok/s=97.9K  wall=1673ms  ema=0
+[ 2320] loss=3.740 lm=3.715 cv=0.304 lr=3.00e-04 tok/s=96.9K  wall=1691ms  ema=0
+[ 2340] loss=3.776 lm=3.751 cv=0.308 lr=3.00e-04 tok/s=96.9K  wall=1691ms  ema=0
+[ 2360] loss=3.712 lm=3.686 cv=0.356 lr=3.00e-04 tok/s=97.2K  wall=1685ms  ema=0
+[ 2380] loss=3.564 lm=3.538 cv=0.329 lr=3.00e-04 tok/s=97.7K  wall=1677ms  ema=0
+[ 2400] loss=3.847 lm=3.820 cv=0.316 lr=3.00e-04 tok/s=97.9K  wall=1673ms  ema=0
+[2404] NaN/Inf grad — skip; new scale=1048576
+[ 2420] loss=4.233 lm=4.207 cv=0.392 lr=3.00e-04 tok/s=97.2K  wall=1685ms  ema=0
+[ 2440] loss=3.725 lm=3.701 cv=0.366 lr=3.00e-04 tok/s=97.7K  wall=1678ms  ema=0
+[ 2460] loss=3.769 lm=3.744 cv=0.292 lr=3.00e-04 tok/s=97.0K  wall=1689ms  ema=0
+[ 2480] loss=3.798 lm=3.772 cv=0.286 lr=3.00e-04 tok/s=98.1K  wall=1669ms  ema=0
+[ 2500] loss=3.825 lm=3.799 cv=0.334 lr=3.00e-04 tok/s=97.0K  wall=1689ms  ema=0
+[ 2520] loss=3.474 lm=3.449 cv=0.329 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[2522] NaN/Inf grad — skip; new scale=524288
+[ 2540] loss=3.760 lm=3.733 cv=0.304 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[ 2560] loss=3.861 lm=3.834 cv=0.331 lr=3.00e-04 tok/s=97.5K  wall=1680ms  ema=0
+[ 2580] loss=3.870 lm=3.844 cv=0.330 lr=3.00e-04 tok/s=97.8K  wall=1676ms  ema=0
+[ 2600] loss=3.718 lm=3.691 cv=0.334 lr=3.00e-04 tok/s=96.9K  wall=1691ms  ema=0
+[ 2620] loss=3.817 lm=3.791 cv=0.324 lr=3.00e-04 tok/s=96.9K  wall=1690ms  ema=0
+[ 2640] loss=3.601 lm=3.576 cv=0.334 lr=3.00e-04 tok/s=96.9K  wall=1691ms  ema=0
+[ 2660] loss=3.694 lm=3.666 cv=0.385 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[ 2680] loss=3.871 lm=3.842 cv=0.557 lr=3.00e-04 tok/s=97.3K  wall=1684ms  ema=0
+[ 2700] loss=3.833 lm=3.807 cv=0.385 lr=3.00e-04 tok/s=97.3K  wall=1683ms  ema=0
+[ 2720] loss=3.244 lm=3.218 cv=0.588 lr=3.00e-04 tok/s=97.2K  wall=1685ms  ema=0
+[ 2740] loss=3.696 lm=3.668 cv=0.333 lr=3.00e-04 tok/s=97.5K  wall=1681ms  ema=0
+[ 2760] loss=3.545 lm=3.518 cv=0.314 lr=3.00e-04 tok/s=97.6K  wall=1679ms  ema=0
+[ 2780] loss=3.755 lm=3.727 cv=0.363 lr=3.00e-04 tok/s=97.7K  wall=1678ms  ema=0
+[ 2800] loss=3.679 lm=3.651 cv=0.309 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 2820] loss=3.493 lm=3.466 cv=0.337 lr=3.00e-04 tok/s=97.3K  wall=1684ms  ema=0
+[ 2840] loss=3.781 lm=3.752 cv=0.311 lr=3.00e-04 tok/s=97.7K  wall=1676ms  ema=0
+[ 2860] loss=3.663 lm=3.635 cv=0.309 lr=3.00e-04 tok/s=97.2K  wall=1685ms  ema=0
+[ 2880] loss=3.768 lm=3.739 cv=0.302 lr=3.00e-04 tok/s=97.9K  wall=1673ms  ema=0
+[ 2900] loss=3.507 lm=3.480 cv=0.325 lr=3.00e-04 tok/s=97.7K  wall=1678ms  ema=0
+[ 2920] loss=3.977 lm=3.947 cv=0.506 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[2928] NaN/Inf grad — skip; new scale=1048576
+[ 2940] loss=3.485 lm=3.456 cv=0.329 lr=3.00e-04 tok/s=96.8K  wall=1692ms  ema=0
+[ 2960] loss=3.337 lm=3.312 cv=0.388 lr=3.00e-04 tok/s=96.9K  wall=1691ms  ema=0
+[2971] NaN/Inf grad — skip; new scale=524288
+[ 2980] loss=3.684 lm=3.657 cv=0.326 lr=3.00e-04 tok/s=96.9K  wall=1690ms  ema=0
+[ckpt] wrote ckpts/step_3000.pt
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+[eval] step=2999 eval_loss=3.6593
+notify.sh: TG_BOT_TOKEN/TG_CHAT_ID unset — skipping telegram
+notify.sh: SLACK_BOT_TOKEN/SLACK_CHANNEL_ID and SLACK_WEBHOOK_URL unset — skipping slack
+[ 3000] loss=3.473 lm=3.446 cv=0.305 lr=3.00e-04 tok/s=97.6K  wall=1679ms  ema=0
+[ 3020] loss=3.861 lm=3.834 cv=0.319 lr=3.00e-04 tok/s=96.4K  wall=1699ms  ema=0
+[ 3040] loss=3.724 lm=3.696 cv=0.310 lr=3.00e-04 tok/s=96.9K  wall=1690ms  ema=0
+[ 3060] loss=3.759 lm=3.730 cv=0.275 lr=3.00e-04 tok/s=97.0K  wall=1688ms  ema=0
+[ 3080] loss=3.638 lm=3.610 cv=0.297 lr=3.00e-04 tok/s=97.2K  wall=1686ms  ema=0
+[ 3100] loss=3.736 lm=3.708 cv=0.293 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 3120] loss=3.475 lm=3.447 cv=0.303 lr=3.00e-04 tok/s=97.3K  wall=1684ms  ema=0
+[ 3140] loss=3.782 lm=3.753 cv=0.349 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[ 3160] loss=3.644 lm=3.615 cv=0.310 lr=3.00e-04 tok/s=97.2K  wall=1686ms  ema=0
+[ 3180] loss=3.627 lm=3.598 cv=0.284 lr=3.00e-04 tok/s=97.2K  wall=1686ms  ema=0
+[ 3200] loss=3.374 lm=3.345 cv=0.339 lr=3.00e-04 tok/s=96.9K  wall=1691ms  ema=0
+[3207] NaN/Inf grad — skip; new scale=524288
+[ 3220] loss=3.709 lm=3.681 cv=0.295 lr=3.00e-04 tok/s=96.8K  wall=1692ms  ema=0
+[ 3240] loss=3.726 lm=3.697 cv=0.335 lr=3.00e-04 tok/s=97.2K  wall=1686ms  ema=0
+[ 3260] loss=3.651 lm=3.622 cv=0.285 lr=3.00e-04 tok/s=97.8K  wall=1676ms  ema=0
+[ 3280] loss=3.655 lm=3.625 cv=0.305 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 3300] loss=3.536 lm=3.506 cv=0.342 lr=3.00e-04 tok/s=98.1K  wall=1671ms  ema=0
+[ 3320] loss=3.378 lm=3.347 cv=0.332 lr=3.00e-04 tok/s=97.7K  wall=1677ms  ema=0
+[ 3340] loss=3.650 lm=3.621 cv=0.289 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 3360] loss=3.551 lm=3.521 cv=0.294 lr=3.00e-04 tok/s=97.7K  wall=1677ms  ema=0
+[ 3380] loss=3.610 lm=3.581 cv=0.292 lr=3.00e-04 tok/s=97.5K  wall=1681ms  ema=0
+[ 3400] loss=3.406 lm=3.377 cv=0.279 lr=3.00e-04 tok/s=97.8K  wall=1676ms  ema=0
+[3417] NaN/Inf grad — skip; new scale=524288
+[ 3420] loss=3.484 lm=3.455 cv=0.296 lr=3.00e-04 tok/s=97.7K  wall=1678ms  ema=0
+[ 3440] loss=3.517 lm=3.488 cv=0.293 lr=3.00e-04 tok/s=97.6K  wall=1678ms  ema=0
+[ 3460] loss=3.658 lm=3.627 cv=0.319 lr=3.00e-04 tok/s=97.6K  wall=1678ms  ema=0
+[ 3480] loss=3.527 lm=3.497 cv=0.278 lr=3.00e-04 tok/s=97.3K  wall=1685ms  ema=0
+[ 3500] loss=3.492 lm=3.461 cv=0.298 lr=3.00e-04 tok/s=97.2K  wall=1686ms  ema=0
+[ 3520] loss=3.494 lm=3.464 cv=0.308 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[ 3540] loss=3.747 lm=3.718 cv=0.323 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 3560] loss=3.777 lm=3.747 cv=0.287 lr=3.00e-04 tok/s=97.6K  wall=1679ms  ema=0
+[ 3580] loss=3.596 lm=3.566 cv=0.300 lr=3.00e-04 tok/s=96.9K  wall=1691ms  ema=0
+[ 3600] loss=3.574 lm=3.544 cv=0.301 lr=3.00e-04 tok/s=97.1K  wall=1688ms  ema=0
+[ 3620] loss=3.502 lm=3.472 cv=0.263 lr=3.00e-04 tok/s=96.7K  wall=1695ms  ema=0
+[3623] NaN/Inf grad — skip; new scale=524288
+[ 3640] loss=3.596 lm=3.566 cv=0.246 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[ 3660] loss=3.639 lm=3.609 cv=0.230 lr=3.00e-04 tok/s=97.5K  wall=1680ms  ema=0
+[ 3680] loss=3.562 lm=3.533 cv=0.255 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[ 3700] loss=3.710 lm=3.679 cv=0.262 lr=3.00e-04 tok/s=97.7K  wall=1678ms  ema=0
+[ 3720] loss=3.543 lm=3.513 cv=0.272 lr=3.00e-04 tok/s=97.4K  wall=1683ms  ema=0
+[3733] NaN/Inf grad — skip; new scale=262144
+[ 3740] loss=3.679 lm=3.649 cv=0.256 lr=3.00e-04 tok/s=97.4K  wall=1683ms  ema=0
+[ 3760] loss=3.461 lm=3.430 cv=0.268 lr=3.00e-04 tok/s=97.5K  wall=1680ms  ema=0
+[ 3780] loss=3.579 lm=3.550 cv=0.244 lr=3.00e-04 tok/s=97.5K  wall=1681ms  ema=0
+[ 3800] loss=3.616 lm=3.586 cv=0.262 lr=3.00e-04 tok/s=97.4K  wall=1683ms  ema=0
+[ 3820] loss=3.639 lm=3.611 cv=0.281 lr=3.00e-04 tok/s=97.0K  wall=1689ms  ema=0
+[ 3840] loss=3.412 lm=3.382 cv=0.260 lr=3.00e-04 tok/s=96.8K  wall=1693ms  ema=0
+[ 3860] loss=3.314 lm=3.285 cv=0.295 lr=3.00e-04 tok/s=96.6K  wall=1696ms  ema=0
+[ 3880] loss=3.508 lm=3.478 cv=0.254 lr=3.00e-04 tok/s=96.4K  wall=1699ms  ema=0
+[ 3900] loss=3.847 lm=3.814 cv=0.441 lr=3.00e-04 tok/s=96.7K  wall=1695ms  ema=0
+[ 3920] loss=3.607 lm=3.577 cv=0.213 lr=3.00e-04 tok/s=97.5K  wall=1680ms  ema=0
+[ 3940] loss=3.477 lm=3.447 cv=0.218 lr=3.00e-04 tok/s=97.5K  wall=1680ms  ema=0
+[ 3960] loss=3.497 lm=3.467 cv=0.211 lr=3.00e-04 tok/s=97.3K  wall=1683ms  ema=0
+[ 3980] loss=3.432 lm=3.402 cv=0.234 lr=3.00e-04 tok/s=97.6K  wall=1679ms  ema=0
+[ckpt] wrote ckpts/step_4000.pt
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+[eval] step=3999 eval_loss=3.5242
+notify.sh: TG_BOT_TOKEN/TG_CHAT_ID unset — skipping telegram
+notify.sh: SLACK_BOT_TOKEN/SLACK_CHANNEL_ID and SLACK_WEBHOOK_URL unset — skipping slack
+[ 4000] loss=3.522 lm=3.491 cv=0.202 lr=3.00e-04 tok/s=98.3K  wall=1667ms  ema=0
+[ 4020] loss=3.617 lm=3.586 cv=0.183 lr=3.00e-04 tok/s=97.0K  wall=1688ms  ema=0
+[ 4040] loss=3.372 lm=3.342 cv=0.230 lr=3.00e-04 tok/s=97.5K  wall=1681ms  ema=0
+[ 4060] loss=3.620 lm=3.590 cv=0.175 lr=3.00e-04 tok/s=97.3K  wall=1683ms  ema=0
+[ 4080] loss=3.528 lm=3.496 cv=0.170 lr=3.00e-04 tok/s=97.5K  wall=1680ms  ema=0
+[ 4100] loss=3.527 lm=3.495 cv=0.179 lr=3.00e-04 tok/s=97.8K  wall=1676ms  ema=0
+[ 4120] loss=3.751 lm=3.721 cv=0.237 lr=3.00e-04 tok/s=97.5K  wall=1681ms  ema=0
+[ 4140] loss=3.388 lm=3.358 cv=0.323 lr=3.00e-04 tok/s=97.5K  wall=1680ms  ema=0
+[4142] NaN/Inf grad — skip; new scale=524288
+[ 4160] loss=3.673 lm=3.640 cv=0.237 lr=3.00e-04 tok/s=97.6K  wall=1678ms  ema=0
+[ 4180] loss=3.621 lm=3.588 cv=0.228 lr=3.00e-04 tok/s=97.6K  wall=1678ms  ema=0
+[ 4200] loss=3.466 lm=3.434 cv=0.250 lr=3.00e-04 tok/s=97.6K  wall=1678ms  ema=0
+[ 4220] loss=3.606 lm=3.573 cv=0.288 lr=3.00e-04 tok/s=97.5K  wall=1680ms  ema=0
+[ 4240] loss=3.465 lm=3.431 cv=0.249 lr=3.00e-04 tok/s=96.9K  wall=1690ms  ema=0
+[ 4260] loss=3.464 lm=3.430 cv=0.235 lr=3.00e-04 tok/s=97.7K  wall=1677ms  ema=0
+[ 4280] loss=3.457 lm=3.423 cv=0.282 lr=3.00e-04 tok/s=97.2K  wall=1686ms  ema=0
+[ 4300] loss=3.478 lm=3.444 cv=0.256 lr=3.00e-04 tok/s=98.1K  wall=1670ms  ema=0
+[ 4320] loss=3.343 lm=3.308 cv=0.258 lr=3.00e-04 tok/s=97.4K  wall=1683ms  ema=0
+[ 4340] loss=3.503 lm=3.468 cv=0.271 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[4345] NaN/Inf grad — skip; new scale=524288
+[ 4360] loss=3.245 lm=3.210 cv=0.283 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[4378] NaN/Inf grad — skip; new scale=262144
+[ 4380] loss=3.568 lm=3.533 cv=0.248 lr=3.00e-04 tok/s=96.2K  wall=1704ms  ema=0
+[ 4400] loss=3.414 lm=3.379 cv=0.252 lr=3.00e-04 tok/s=96.6K  wall=1695ms  ema=0
+[ 4420] loss=3.521 lm=3.487 cv=0.270 lr=3.00e-04 tok/s=96.9K  wall=1690ms  ema=0
+[ 4440] loss=3.275 lm=3.240 cv=0.255 lr=3.00e-04 tok/s=96.7K  wall=1694ms  ema=0
+[ 4460] loss=3.561 lm=3.525 cv=0.296 lr=3.00e-04 tok/s=96.9K  wall=1691ms  ema=0
+[ 4480] loss=3.396 lm=3.361 cv=0.278 lr=3.00e-04 tok/s=97.6K  wall=1679ms  ema=0
+[ 4500] loss=3.639 lm=3.604 cv=0.248 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 4520] loss=3.353 lm=3.318 cv=0.263 lr=3.00e-04 tok/s=97.8K  wall=1676ms  ema=0
+[ 4540] loss=3.318 lm=3.284 cv=0.245 lr=3.00e-04 tok/s=97.1K  wall=1688ms  ema=0
+[ 4560] loss=3.406 lm=3.370 cv=0.284 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 4580] loss=3.681 lm=3.647 cv=0.276 lr=3.00e-04 tok/s=97.4K  wall=1681ms  ema=0
+[ 4600] loss=3.125 lm=3.091 cv=0.447 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 4620] loss=3.330 lm=3.297 cv=0.236 lr=3.00e-04 tok/s=96.9K  wall=1690ms  ema=0
+[ 4640] loss=3.551 lm=3.517 cv=0.219 lr=3.00e-04 tok/s=97.7K  wall=1677ms  ema=0
+[ 4660] loss=3.349 lm=3.314 cv=0.262 lr=3.00e-04 tok/s=97.8K  wall=1676ms  ema=0
+[4673] NaN/Inf grad — skip; new scale=262144
+[ 4680] loss=3.070 lm=3.037 cv=0.275 lr=3.00e-04 tok/s=97.6K  wall=1678ms  ema=0
+[ 4700] loss=3.470 lm=3.435 cv=0.214 lr=3.00e-04 tok/s=97.7K  wall=1678ms  ema=0
+[ 4720] loss=3.414 lm=3.380 cv=0.242 lr=3.00e-04 tok/s=97.0K  wall=1688ms  ema=0
+[ 4740] loss=3.432 lm=3.397 cv=0.241 lr=3.00e-04 tok/s=97.7K  wall=1677ms  ema=0
+[ 4760] loss=3.117 lm=3.085 cv=0.225 lr=3.00e-04 tok/s=97.1K  wall=1688ms  ema=0
+[ 4780] loss=3.464 lm=3.429 cv=0.227 lr=3.00e-04 tok/s=95.5K  wall=1715ms  ema=0
+[ 4800] loss=3.750 lm=3.716 cv=0.307 lr=3.00e-04 tok/s=96.9K  wall=1690ms  ema=0
+[ 4820] loss=3.622 lm=3.589 cv=0.247 lr=3.00e-04 tok/s=96.7K  wall=1695ms  ema=0
+[ 4840] loss=3.827 lm=3.793 cv=0.259 lr=3.00e-04 tok/s=96.9K  wall=1690ms  ema=0
+[ 4860] loss=3.529 lm=3.496 cv=0.225 lr=3.00e-04 tok/s=97.7K  wall=1677ms  ema=0
+[ 4880] loss=3.415 lm=3.382 cv=0.230 lr=3.00e-04 tok/s=97.4K  wall=1683ms  ema=0
+[ 4900] loss=3.347 lm=3.313 cv=0.214 lr=3.00e-04 tok/s=97.2K  wall=1685ms  ema=0
+[ 4920] loss=3.484 lm=3.450 cv=0.203 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 4940] loss=3.492 lm=3.459 cv=0.240 lr=3.00e-04 tok/s=97.1K  wall=1688ms  ema=0
+[ 4960] loss=3.456 lm=3.422 cv=0.205 lr=3.00e-04 tok/s=97.2K  wall=1686ms  ema=0
+[ 4980] loss=3.450 lm=3.417 cv=0.204 lr=3.00e-04 tok/s=97.2K  wall=1686ms  ema=0
+[4996] NaN/Inf grad — skip; new scale=262144
+[ckpt] wrote ckpts/step_5000.pt
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+[eval] step=4999 eval_loss=3.4394
+notify.sh: TG_BOT_TOKEN/TG_CHAT_ID unset — skipping telegram
+notify.sh: SLACK_BOT_TOKEN/SLACK_CHANNEL_ID and SLACK_WEBHOOK_URL unset — skipping slack
+[ 5000] loss=3.630 lm=3.597 cv=0.260 lr=3.00e-04 tok/s=98.7K  wall=1660ms  ema=0
+[ 5020] loss=3.419 lm=3.386 cv=0.188 lr=3.00e-04 tok/s=97.6K  wall=1679ms  ema=0
+[ 5040] loss=3.295 lm=3.261 cv=0.209 lr=3.00e-04 tok/s=97.3K  wall=1684ms  ema=0
+[ 5060] loss=3.283 lm=3.250 cv=0.156 lr=3.00e-04 tok/s=97.3K  wall=1683ms  ema=0
+[ 5080] loss=3.334 lm=3.302 cv=0.177 lr=3.00e-04 tok/s=96.5K  wall=1698ms  ema=0
+[ 5100] loss=3.304 lm=3.273 cv=0.178 lr=3.00e-04 tok/s=97.6K  wall=1678ms  ema=0
+[ 5120] loss=3.503 lm=3.470 cv=0.159 lr=3.00e-04 tok/s=97.6K  wall=1679ms  ema=0
+[ 5140] loss=3.480 lm=3.447 cv=0.151 lr=3.00e-04 tok/s=97.9K  wall=1674ms  ema=0
+[ 5160] loss=3.604 lm=3.570 cv=0.159 lr=3.00e-04 tok/s=97.5K  wall=1680ms  ema=0
+[ 5180] loss=3.608 lm=3.576 cv=0.146 lr=3.00e-04 tok/s=97.0K  wall=1690ms  ema=0
+[ 5200] loss=3.276 lm=3.244 cv=0.133 lr=3.00e-04 tok/s=97.5K  wall=1680ms  ema=0
+[ 5220] loss=3.571 lm=3.539 cv=0.143 lr=3.00e-04 tok/s=96.9K  wall=1690ms  ema=0
+[ 5240] loss=3.351 lm=3.319 cv=0.135 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[ 5260] loss=3.418 lm=3.386 cv=0.169 lr=3.00e-04 tok/s=98.1K  wall=1670ms  ema=0
+[ 5280] loss=3.551 lm=3.518 cv=0.193 lr=3.00e-04 tok/s=96.8K  wall=1693ms  ema=0
+[5281] NaN/Inf grad — skip; new scale=262144
+[ 5300] loss=3.256 lm=3.223 cv=0.209 lr=3.00e-04 tok/s=97.3K  wall=1683ms  ema=0
+[ 5320] loss=3.439 lm=3.407 cv=0.226 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 5340] loss=3.638 lm=3.605 cv=0.198 lr=3.00e-04 tok/s=97.9K  wall=1674ms  ema=0
+[ 5360] loss=3.351 lm=3.319 cv=0.176 lr=3.00e-04 tok/s=97.7K  wall=1676ms  ema=0
+[ 5380] loss=3.378 lm=3.346 cv=0.177 lr=3.00e-04 tok/s=97.5K  wall=1681ms  ema=0
+[ 5400] loss=3.379 lm=3.347 cv=0.184 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 5420] loss=3.812 lm=3.780 cv=0.198 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[ 5440] loss=3.340 lm=3.308 cv=0.134 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[ 5460] loss=3.211 lm=3.179 cv=0.178 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[ 5480] loss=3.597 lm=3.565 cv=0.235 lr=3.00e-04 tok/s=97.2K  wall=1686ms  ema=0
+[5490] EMA activated (decay=0.9999)
+[ 5500] loss=3.562 lm=3.530 cv=0.245 lr=2.96e-04 tok/s=97.1K  wall=1687ms  ema=1
+[ 5520] loss=3.460 lm=3.429 cv=0.169 lr=2.87e-04 tok/s=96.4K  wall=1700ms  ema=1
+[5535] NaN/Inf grad — skip; new scale=262144
+[ 5540] loss=3.579 lm=3.548 cv=0.175 lr=2.78e-04 tok/s=96.2K  wall=1703ms  ema=1
+[ 5560] loss=3.353 lm=3.321 cv=0.146 lr=2.69e-04 tok/s=96.9K  wall=1692ms  ema=1
+[ 5580] loss=3.054 lm=3.024 cv=0.158 lr=2.60e-04 tok/s=96.4K  wall=1699ms  ema=1
+[ 5600] loss=3.567 lm=3.535 cv=0.157 lr=2.51e-04 tok/s=96.8K  wall=1692ms  ema=1
+[ 5620] loss=3.498 lm=3.466 cv=0.163 lr=2.42e-04 tok/s=96.7K  wall=1695ms  ema=1
+[ 5640] loss=3.315 lm=3.283 cv=0.196 lr=2.34e-04 tok/s=96.9K  wall=1690ms  ema=1
+[ 5660] loss=3.371 lm=3.339 cv=0.197 lr=2.25e-04 tok/s=97.3K  wall=1684ms  ema=1
+[ 5680] loss=3.554 lm=3.522 cv=0.179 lr=2.16e-04 tok/s=97.4K  wall=1682ms  ema=1
+[ 5700] loss=3.551 lm=3.519 cv=0.168 lr=2.07e-04 tok/s=97.1K  wall=1687ms  ema=1
+[ 5720] loss=3.307 lm=3.276 cv=0.205 lr=1.98e-04 tok/s=97.2K  wall=1685ms  ema=1
+[ 5740] loss=3.316 lm=3.284 cv=0.148 lr=1.89e-04 tok/s=96.8K  wall=1693ms  ema=1
+[ 5760] loss=3.065 lm=3.034 cv=0.299 lr=1.80e-04 tok/s=97.2K  wall=1686ms  ema=1
+[ 5780] loss=3.312 lm=3.280 cv=0.142 lr=1.72e-04 tok/s=97.1K  wall=1687ms  ema=1
+[5794] NaN/Inf grad — skip; new scale=262144
+[ 5800] loss=3.368 lm=3.335 cv=0.151 lr=1.63e-04 tok/s=97.4K  wall=1683ms  ema=1
+[ 5820] loss=3.448 lm=3.416 cv=0.178 lr=1.54e-04 tok/s=97.3K  wall=1683ms  ema=1
+[ 5840] loss=3.395 lm=3.362 cv=0.136 lr=1.45e-04 tok/s=97.4K  wall=1682ms  ema=1
+[ 5860] loss=3.446 lm=3.414 cv=0.171 lr=1.36e-04 tok/s=97.3K  wall=1683ms  ema=1
+[ 5880] loss=3.379 lm=3.348 cv=0.133 lr=1.27e-04 tok/s=97.3K  wall=1684ms  ema=1
+[ 5900] loss=3.504 lm=3.473 cv=0.114 lr=1.19e-04 tok/s=97.4K  wall=1681ms  ema=1
+[ 5920] loss=3.534 lm=3.503 cv=0.192 lr=1.10e-04 tok/s=96.8K  wall=1692ms  ema=1
+[ 5940] loss=3.121 lm=3.091 cv=0.170 lr=1.01e-04 tok/s=97.2K  wall=1685ms  ema=1
+[ 5960] loss=3.409 lm=3.376 cv=0.159 lr=9.20e-05 tok/s=97.1K  wall=1687ms  ema=1
+[ 5980] loss=3.131 lm=3.100 cv=0.147 lr=8.31e-05 tok/s=97.1K  wall=1687ms  ema=1
+[ckpt] wrote ckpts/step_6000.pt
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+[eval] step=5999 eval_loss=3.3461
+notify.sh: TG_BOT_TOKEN/TG_CHAT_ID unset — skipping telegram
+notify.sh: SLACK_BOT_TOKEN/SLACK_CHANNEL_ID and SLACK_WEBHOOK_URL unset — skipping slack
+[ 6000] loss=3.261 lm=3.229 cv=0.142 lr=7.43e-05 tok/s=98.0K  wall=1672ms  ema=1
+[ 6020] loss=3.520 lm=3.488 cv=0.120 lr=6.54e-05 tok/s=96.6K  wall=1696ms  ema=1
+[ 6040] loss=3.401 lm=3.369 cv=0.115 lr=5.66e-05 tok/s=96.9K  wall=1690ms  ema=1
+[ 6060] loss=3.405 lm=3.372 cv=0.108 lr=4.77e-05 tok/s=96.9K  wall=1691ms  ema=1
+[6061] NaN/Inf grad — skip; new scale=262144
+[ 6080] loss=2.947 lm=2.916 cv=0.140 lr=3.89e-05 tok/s=97.4K  wall=1682ms  ema=1
+[ 6099] loss=3.250 lm=3.218 cv=0.183 lr=3.04e-05 tok/s=97.3K  wall=1685ms  ema=1
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+[eval] step=6099 eval_loss=3.3127
+[ckpt] wrote ckpts/final.pt
+[ckpt] wrote final_ema.pt

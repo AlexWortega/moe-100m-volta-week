@@ -1,0 +1,285 @@
+[init] params total 229.11 M  active 99.35 M
+/home/alexw/.local/lib/python3.10/site-packages/torch/nn/parallel/distributed.py:2308: UserWarning: You passed find_unused_parameters=true to DistributedDataParallel, `_set_static_graph` will detect unused parameters automatically, so you do not need to set find_unused_parameters=true, just be sure these unused parameters will not change during training loop while calling `_set_static_graph`.
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/nn/parallel/distributed.py:2308: UserWarning: You passed find_unused_parameters=true to DistributedDataParallel, `_set_static_graph` will detect unused parameters automatically, so you do not need to set find_unused_parameters=true, just be sure these unused parameters will not change during training loop while calling `_set_static_graph`.
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/nn/parallel/distributed.py:2308: UserWarning: You passed find_unused_parameters=true to DistributedDataParallel, `_set_static_graph` will detect unused parameters automatically, so you do not need to set find_unused_parameters=true, just be sure these unused parameters will not change during training loop while calling `_set_static_graph`.
+  warnings.warn(
+[init] torch.compile(model, mode='default', dynamic=False)
+/home/alexw/.local/lib/python3.10/site-packages/torch/nn/parallel/distributed.py:2308: UserWarning: You passed find_unused_parameters=true to DistributedDataParallel, `_set_static_graph` will detect unused parameters automatically, so you do not need to set find_unused_parameters=true, just be sure these unused parameters will not change during training loop while calling `_set_static_graph`.
+  warnings.warn(
+[init] starting at step 0, total=6100
+[    0] loss=10.934 lm=10.874 cv=0.393 lr=0.00e+00 tok/s=92.5K  wall=1772ms  ema=0
+[   20] loss=10.805 lm=10.745 cv=0.417 lr=4.92e-05 tok/s=98.4K  wall=1665ms  ema=0
+[   40] loss=10.089 lm=10.028 cv=1.159 lr=9.84e-05 tok/s=97.4K  wall=1682ms  ema=0
+[   60] loss=8.945 lm=8.879 cv=1.592 lr=1.48e-04 tok/s=97.2K  wall=1686ms  ema=0
+[   80] loss=7.816 lm=7.743 cv=1.706 lr=1.97e-04 tok/s=97.5K  wall=1680ms  ema=0
+[  100] loss=7.345 lm=7.282 cv=1.595 lr=2.46e-04 tok/s=96.9K  wall=1691ms  ema=0
+[  120] loss=6.947 lm=6.883 cv=1.544 lr=2.95e-04 tok/s=97.4K  wall=1683ms  ema=0
+[  140] loss=6.860 lm=6.800 cv=1.520 lr=3.00e-04 tok/s=97.7K  wall=1677ms  ema=0
+[  160] loss=6.571 lm=6.512 cv=1.519 lr=3.00e-04 tok/s=98.0K  wall=1672ms  ema=0
+[  180] loss=6.336 lm=6.280 cv=1.509 lr=3.00e-04 tok/s=96.1K  wall=1705ms  ema=0
+[  200] loss=6.422 lm=6.368 cv=1.499 lr=3.00e-04 tok/s=97.6K  wall=1679ms  ema=0
+[  220] loss=6.165 lm=6.114 cv=1.474 lr=3.00e-04 tok/s=96.8K  wall=1693ms  ema=0
+[  240] loss=6.175 lm=6.128 cv=1.459 lr=3.00e-04 tok/s=97.3K  wall=1684ms  ema=0
+[  260] loss=6.114 lm=6.068 cv=1.423 lr=3.00e-04 tok/s=97.4K  wall=1683ms  ema=0
+[  280] loss=5.993 lm=5.949 cv=1.418 lr=3.00e-04 tok/s=97.1K  wall=1688ms  ema=0
+[  300] loss=5.861 lm=5.819 cv=1.392 lr=3.00e-04 tok/s=96.9K  wall=1691ms  ema=0
+[  320] loss=5.680 lm=5.640 cv=1.350 lr=3.00e-04 tok/s=97.3K  wall=1684ms  ema=0
+[  340] loss=5.606 lm=5.569 cv=1.299 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[  360] loss=5.565 lm=5.529 cv=1.261 lr=3.00e-04 tok/s=97.2K  wall=1686ms  ema=0
+[  380] loss=5.403 lm=5.370 cv=1.230 lr=3.00e-04 tok/s=97.8K  wall=1675ms  ema=0
+[  400] loss=5.350 lm=5.318 cv=1.202 lr=3.00e-04 tok/s=96.9K  wall=1691ms  ema=0
+[  420] loss=5.305 lm=5.276 cv=1.145 lr=3.00e-04 tok/s=97.0K  wall=1688ms  ema=0
+[  440] loss=5.282 lm=5.255 cv=1.128 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[  460] loss=5.149 lm=5.125 cv=1.056 lr=3.00e-04 tok/s=97.6K  wall=1678ms  ema=0
+[  480] loss=5.224 lm=5.200 cv=0.990 lr=3.00e-04 tok/s=97.5K  wall=1681ms  ema=0
+[  500] loss=5.026 lm=5.003 cv=1.013 lr=3.00e-04 tok/s=97.7K  wall=1677ms  ema=0
+[  520] loss=5.023 lm=5.002 cv=0.927 lr=3.00e-04 tok/s=97.3K  wall=1684ms  ema=0
+[  540] loss=5.244 lm=5.225 cv=0.937 lr=3.00e-04 tok/s=97.6K  wall=1679ms  ema=0
+[  560] loss=5.012 lm=4.993 cv=0.905 lr=3.00e-04 tok/s=97.3K  wall=1684ms  ema=0
+[  580] loss=5.018 lm=5.001 cv=0.893 lr=3.00e-04 tok/s=96.3K  wall=1702ms  ema=0
+[  600] loss=4.863 lm=4.846 cv=0.878 lr=3.00e-04 tok/s=96.6K  wall=1697ms  ema=0
+[  620] loss=4.918 lm=4.902 cv=0.810 lr=3.00e-04 tok/s=96.4K  wall=1700ms  ema=0
+[  640] loss=4.820 lm=4.805 cv=0.830 lr=3.00e-04 tok/s=97.3K  wall=1683ms  ema=0
+[  660] loss=5.199 lm=5.185 cv=0.746 lr=3.00e-04 tok/s=98.1K  wall=1670ms  ema=0
+[  680] loss=4.876 lm=4.862 cv=0.728 lr=3.00e-04 tok/s=97.6K  wall=1679ms  ema=0
+[  700] loss=4.829 lm=4.817 cv=0.682 lr=3.00e-04 tok/s=98.1K  wall=1671ms  ema=0
+[  720] loss=4.695 lm=4.683 cv=0.658 lr=3.00e-04 tok/s=97.1K  wall=1688ms  ema=0
+[  740] loss=4.661 lm=4.649 cv=0.640 lr=3.00e-04 tok/s=97.2K  wall=1685ms  ema=0
+[  760] loss=4.609 lm=4.598 cv=0.607 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[  780] loss=4.594 lm=4.582 cv=0.575 lr=3.00e-04 tok/s=97.3K  wall=1684ms  ema=0
+[  800] loss=4.307 lm=4.297 cv=0.570 lr=3.00e-04 tok/s=97.0K  wall=1688ms  ema=0
+[  820] loss=4.594 lm=4.584 cv=0.537 lr=3.00e-04 tok/s=97.1K  wall=1687ms  ema=0
+[  840] loss=4.509 lm=4.498 cv=0.510 lr=3.00e-04 tok/s=97.4K  wall=1682ms  ema=0
+[  860] loss=4.543 lm=4.533 cv=0.531 lr=3.00e-04 tok/s=97.3K  wall=1684ms  ema=0
+[  880] loss=4.592 lm=4.582 cv=0.481 lr=3.00e-04 tok/s=97.5K  wall=1680ms  ema=0
+[  900] loss=4.410 lm=4.400 cv=0.485 lr=3.00e-04 tok/s=97.7K  wall=1677ms  ema=0
+[  920] loss=4.412 lm=4.403 cv=0.477 lr=3.00e-04 tok/s=97.2K  wall=1685ms  ema=0
+[  940] loss=4.556 lm=4.547 cv=0.467 lr=3.00e-04 tok/s=97.3K  wall=1684ms  ema=0
+[  960] loss=4.266 lm=4.256 cv=0.468 lr=3.00e-04 tok/s=97.2K  wall=1685ms  ema=0
+[  980] loss=4.293 lm=4.283 cv=0.487 lr=3.00e-04 tok/s=97.9K  wall=1674ms  ema=0
+[ckpt] wrote ckpts/step_1000.pt
+[ckpt] updated best.pt (rolling100=4.3859)
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+/home/alexw/.local/lib/python3.10/site-packages/torch/utils/checkpoint.py:91: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  warnings.warn(
+[eval] step=999 eval_loss=4.3211
+notify.sh: TG_BOT_TOKEN/TG_CHAT_ID unset — skipping telegram
+notify.sh: SLACK_BOT_TOKEN/SLACK_CHANNEL_ID and SLACK_WEBHOOK_URL unset — skipping slack
+[ 1000] loss=4.215 lm=4.205 cv=0.488 lr=3.00e-04 tok/s=99.1K  wall=1653ms  ema=0
+[ 1020] loss=4.362 lm=4.352 cv=0.452 lr=3.00e-04 tok/s=97.5K  wall=1680ms  ema=0
+W0515 05:36:47.351000 140448936875840 torch/distributed/elastic/agent/server/api.py:741] Received Signals.SIGTERM death signal, shutting down workers
+W0515 05:36:47.352000 140448936875840 torch/distributed/elastic/multiprocessing/api.py:851] Sending process 1585392 closing signal SIGTERM
+W0515 05:36:47.355000 140448936875840 torch/distributed/elastic/multiprocessing/api.py:851] Sending process 1585393 closing signal SIGTERM
+W0515 05:36:47.387000 140448936875840 torch/distributed/elastic/multiprocessing/api.py:851] Sending process 1585394 closing signal SIGTERM
+W0515 05:36:47.419000 140448936875840 torch/distributed/elastic/multiprocessing/api.py:851] Sending process 1585395 closing signal SIGTERM
+Error in sys.excepthook:
+Traceback (most recent call last):
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/distributed/distributed_c10d.py", line 1331, in _distributed_excepthook
+    def _distributed_excepthook(*args):
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/utils/data/_utils/signal_handling.py", line 66, in handler
+    _error_if_any_worker_fails()
+RuntimeError: DataLoader worker (pid 1589528) is killed by signal: Terminated. 
+
+Original exception was:
+Traceback (most recent call last):
+  File "/home/alexw/ml-intern-runs/moe-100m-volta-week/train/train_1b.py", line 550, in <module>
+    main()
+  File "/home/alexw/ml-intern-runs/moe-100m-volta-week/train/train_1b.py", line 546, in main
+    run(args)
+  File "/home/alexw/ml-intern-runs/moe-100m-volta-week/train/train_1b.py", line 351, in run
+    (loss * loss_scale).backward()
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/_tensor.py", line 525, in backward
+    torch.autograd.backward(
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/autograd/__init__.py", line 267, in backward
+    _engine_run_backward(
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/autograd/graph.py", line 744, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/utils/data/_utils/signal_handling.py", line 66, in handler
+    _error_if_any_worker_fails()
+RuntimeError: DataLoader worker (pid 1586223) is killed by signal: Terminated. 
+[rank3]: Traceback (most recent call last):
+[rank3]:   File "/home/alexw/ml-intern-runs/moe-100m-volta-week/train/train_1b.py", line 550, in <module>
+[rank3]:     main()
+[rank3]:   File "/home/alexw/ml-intern-runs/moe-100m-volta-week/train/train_1b.py", line 546, in main
+[rank3]:     run(args)
+[rank3]:   File "/home/alexw/ml-intern-runs/moe-100m-volta-week/train/train_1b.py", line 351, in run
+[rank3]:     (loss * loss_scale).backward()
+[rank3]:   File "/home/alexw/.local/lib/python3.10/site-packages/torch/_tensor.py", line 525, in backward
+[rank3]:     torch.autograd.backward(
+[rank3]:   File "/home/alexw/.local/lib/python3.10/site-packages/torch/autograd/__init__.py", line 267, in backward
+[rank3]:     _engine_run_backward(
+[rank3]:   File "/home/alexw/.local/lib/python3.10/site-packages/torch/autograd/graph.py", line 744, in _engine_run_backward
+[rank3]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank3]:   File "/home/alexw/.local/lib/python3.10/site-packages/torch/utils/data/_utils/signal_handling.py", line 66, in handler
+[rank3]:     _error_if_any_worker_fails()
+[rank3]: RuntimeError: DataLoader worker (pid 1586371) is killed by signal: Terminated. 
+[sigterm] caught signum=15; will checkpoint at next step boundary
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/alexw/ml-intern-runs/moe-100m-volta-week/train/train_1b.py", line 550, in <module>
+[rank0]:     main()
+[rank0]:   File "/home/alexw/ml-intern-runs/moe-100m-volta-week/train/train_1b.py", line 546, in main
+[rank0]:     run(args)
+[rank0]:   File "/home/alexw/ml-intern-runs/moe-100m-volta-week/train/train_1b.py", line 351, in run
+[rank0]:     (loss * loss_scale).backward()
+[rank0]:   File "/home/alexw/.local/lib/python3.10/site-packages/torch/_tensor.py", line 525, in backward
+[rank0]:     torch.autograd.backward(
+[rank0]:   File "/home/alexw/.local/lib/python3.10/site-packages/torch/autograd/__init__.py", line 267, in backward
+[rank0]:     _engine_run_backward(
+[rank0]:   File "/home/alexw/.local/lib/python3.10/site-packages/torch/autograd/graph.py", line 744, in _engine_run_backward
+[rank0]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank0]:   File "/home/alexw/.local/lib/python3.10/site-packages/torch/utils/data/_utils/signal_handling.py", line 66, in handler
+[rank0]:     _error_if_any_worker_fails()
+[rank0]: RuntimeError: DataLoader worker (pid 1586323) is killed by signal: Terminated. 
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/home/alexw/ml-intern-runs/moe-100m-volta-week/train/train_1b.py", line 550, in <module>
+[rank1]:     main()
+[rank1]:   File "/home/alexw/ml-intern-runs/moe-100m-volta-week/train/train_1b.py", line 546, in main
+[rank1]:     run(args)
+[rank1]:   File "/home/alexw/ml-intern-runs/moe-100m-volta-week/train/train_1b.py", line 359, in run
+[rank1]:     p.grad.data.mul_(inv)
+[rank1]:   File "/home/alexw/.local/lib/python3.10/site-packages/torch/utils/data/_utils/signal_handling.py", line 66, in handler
+[rank1]:     _error_if_any_worker_fails()
+[rank1]: RuntimeError: DataLoader worker (pid 1586372) is killed by signal: Terminated. 
+Exception ignored in atexit callback: <function _MultiProcessingDataLoaderIter._clean_up_worker at 0x7f3332eff760>
+Traceback (most recent call last):
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1473, in _clean_up_worker
+    w.join(timeout=_utils.MP_STATUS_CHECK_INTERVAL)
+  File "/usr/lib/python3.10/multiprocessing/process.py", line 149, in join
+    res = self._popen.wait(timeout)
+  File "/usr/lib/python3.10/multiprocessing/popen_fork.py", line 43, in wait
+Exception ignored in atexit callback: <function _MultiProcessingDataLoaderIter._clean_up_worker at 0x7fc2d239b760>    
+return self.poll(os.WNOHANG if timeout == 0.0 else 0)Traceback (most recent call last):
+
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/utils/data/dataloader.py", line 1473, in _clean_up_worker
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/utils/data/_utils/signal_handling.py", line 66, in handler
+    _error_if_any_worker_fails()
+RuntimeError: DataLoader worker (pid 1589195) is killed by signal: Terminated. 
+    w.join(timeout=_utils.MP_STATUS_CHECK_INTERVAL)
+  File "/usr/lib/python3.10/multiprocessing/process.py", line 149, in join
+    res = self._popen.wait(timeout)
+  File "/usr/lib/python3.10/multiprocessing/popen_fork.py", line 40, in wait
+    if not wait([self.sentinel], timeout):
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/utils/data/_utils/signal_handling.py", line 66, in handler
+    _error_if_any_worker_fails()
+RuntimeError: DataLoader worker (pid 1589061) is killed by signal: Terminated. 
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/distributed/run.py", line 883, in <module>
+    main()
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 347, in wrapper
+    return f(*args, **kwargs)
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/distributed/run.py", line 879, in main
+    run(args)
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/distributed/run.py", line 870, in run
+    elastic_launch(
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 132, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 254, in launch_agent
+    result = agent.run()
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/distributed/elastic/metrics/api.py", line 123, in wrapper
+    result = f(*args, **kwargs)
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/distributed/elastic/agent/server/api.py", line 733, in run
+    result = self._invoke_run(role)
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/distributed/elastic/agent/server/api.py", line 876, in _invoke_run
+    time.sleep(monitor_interval)
+  File "/home/alexw/.local/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 76, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 1585364 got signal: 15

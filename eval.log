@@ -1,0 +1,7 @@
+{"step": 999, "eval_loss": 4.3210906982421875, "tokens_seen": 163840000}
+{"step": 1999, "eval_loss": 3.806551933288574, "tokens_seen": 327680000}
+{"step": 2999, "eval_loss": 3.659318447113037, "tokens_seen": 491520000}
+{"step": 3999, "eval_loss": 3.524203300476074, "tokens_seen": 655360000}
+{"step": 4999, "eval_loss": 3.4394314289093018, "tokens_seen": 819200000}
+{"step": 5999, "eval_loss": 3.3461222648620605, "tokens_seen": 983040000}
+{"step": 6099, "eval_loss": 3.3126847743988037, "tokens_seen": 999424000}
