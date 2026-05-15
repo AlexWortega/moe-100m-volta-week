@@ -1,0 +1,10 @@
+Launched: ours=1852726 gpt2=1852727 pythia=1852729 qwen=1852731
+[pythia-160m] exit=0
+[gpt2] exit=0
+[qwen2.5-0.5b] exit=0
+[ours] exit=0
+[ours] done
+[gpt2] done
+[pythia-160m] done
+[qwen2.5-0.5b] done
+All eval runs finished.
